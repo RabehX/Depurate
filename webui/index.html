@@ -1,0 +1,39 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Depurate</title>
+  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+  <script>
+    // Load KernelSU/APatch/MMRL dynamic Monet and inset stylesheets only when hosted by a root manager WebView.
+    (function () {
+      var inManager =
+        typeof window.ksu !== "undefined" ||
+        typeof window.mmrl !== "undefined" ||
+        window.location.hostname === "mui.kernelsu.org" ||
+        window.location.hostname.endsWith(".kernelsu.org");
+      if (inManager) {
+        ["/internal/colors.css", "/internal/insets.css"].forEach(function (href) {
+          var l = document.createElement("link");
+          l.rel = "stylesheet";
+          l.href = href;
+          document.head.appendChild(l);
+        });
+      }
+      try {
+        var savedTheme = localStorage.getItem("depurate.uiTheme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

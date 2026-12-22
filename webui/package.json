@@ -1,0 +1,26 @@
+{
+  "name": "depurate-webui",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "author": "RabehX",
+  "license": "GPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RabehX/Depurate.git"
+  },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173"
+  },
+  "dependencies": {
+    "preact": "^10.26.4"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.2",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0"
+  }
+}

@@ -1,0 +1,56 @@
+[package]
+name = "depurate-ctl"
+version = "0.0.1"
+edition = "2021"
+authors = ["RabehX"]
+license = "GPL-3.0-or-later"
+repository = "https://github.com/RabehX/Depurate"
+homepage = "https://github.com/RabehX/Depurate"
+description = "Depurate local content filter daemon, Protobuf wire engine, RRO controller, and CLI"
+
+[[bin]]
+name = "depurate-ctl"
+path = "src/main.rs"
+
+[dependencies]
+aho-corasick = { version = "1", default-features = false, features = ["std"] }
+arc-swap = "1"
+bytes = "1"
+http = "1"
+http-body-util = { version = "0.1", features = ["channel"] }
+hyper = { version = "1", features = ["server", "client", "http1", "http2"] }
+hyper-rustls = { version = "0.27", default-features = false, features = ["http1", "http2", "ring", "tls12"] }
+hyper-util = { version = "0.1", features = ["tokio", "server-auto", "client-legacy", "http1", "http2"] }
+libc = "0.2"
+memchr = "2"
+ring = "0.17"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-pemfile = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+socket2 = { version = "0.6", features = ["all"] }
+tokio = { version = "1", features = ["rt", "net", "io-util", "time", "sync", "signal", "macros"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+tower-service = "0.3"
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+# A crash in one edit must not end the whole daemon, see `isolated` in src/proxy/mod.rs.
+panic = "unwind"
+strip = "symbols"
+
+# These two do nearly all the work, and are several times faster when built for speed.
+[profile.release.package.aho-corasick]
+opt-level = 3
+
+[profile.release.package.memchr]
+opt-level = 3
+
+[profile.debug-device]
+inherits = "release"
+opt-level = 2
+lto = "thin"
+debug = 1
+strip = "none"

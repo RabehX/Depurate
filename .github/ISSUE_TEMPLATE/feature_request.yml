@@ -1,0 +1,26 @@
+name: Idea
+description: Something you would like Depurate to do.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should it do?
+      description: Say which app and screen it is about. A screenshot helps.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reason
+    attributes:
+      label: What would you use it for?
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send it
+      options:
+        - label: It is not on the feature list or under "What it can't do" in docs/TECHNICAL.md.
+          required: true

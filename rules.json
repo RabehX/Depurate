@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "intercept_hosts": ["youtubei.googleapis.com"],
+  "ghost_hosts": ["www.youtube.com", "s.youtube.com"],
+  "onesie_block_hosts": ["redirector.googlevideo.com"],
+  "ad_block_hosts": [
+    "googleads.g.doubleclick.net", "ad.doubleclick.net",
+    "tpc.googlesyndication.com", "pagead2.googlesyndication.com", "ade.googlesyndication.com",
+    "googleadservices.com", "www.googleadservices.com"
+  ],
+  "ghost_drop_paths": [
+    "/api/stats/watchtime", "/api/stats/playback", "/api/stats/qoe", "/api/stats/atr",
+    "/api/stats/ads", "/ptracking", "/pagead/", "/pcs/activeview", "/youtubei/v1/log_event"
+  ],
+  "ad_block_paths": ["/youtubei/v1/player/ad_break", "/youtubei/v1/get_ad_break"],
+  "guide": { "items_field": 4, "pivot_bar_ext": 117866661, "tab_field": 1, "shorts_marker": "FEshorts" },
+  "player": {
+    "ad_fields": [7, 26, 68, 69], "ad_extensions": [84813246, 424701016],
+    "promo_message_fields": [46], "onesie_fields": [79857908, 79756255],
+    "you_there_ext": 126827209, "playability_field": 2, "bg_field": 11, "bg_ext": 64657230,
+    "miniplayer_field": 21, "miniplayer_ext": 151635310, "streaming_data_field": 4,
+    "adaptive_format_field": 3, "captions_field": 10, "captions_ext": 51621377,
+    "video_details_field": 11, "player_config_field": 15,
+    "annotations_fields": [13], "annotations_extensions": [49483894],
+    "endscreen_fields": [32], "endscreen_extensions": [106301526],
+    "infocard_fields": [28, 30], "infocard_extensions": [71271859, 64166933],
+    "hdr_itags": [330, 331, 332, 333, 334, 335, 336, 337, 694, 695, 696, 697, 698, 699, 700, 701],
+    "vp9_itags": [242, 243, 244, 245, 246, 247, 248, 271, 278, 302, 303, 308, 313, 315, 330, 331, 332, 333, 334, 335, 336, 337]
+  },
+  "feed": {
+    "ad_extensions": [424701016, 84813246], "element_renderer_ext": 153515154,
+    "section_list_ext": 49399797, "rich_section_ext": 51845067,
+    "shorts_markers": ["shorts_shelf", "inline_shorts", "shorts_grid", "shorts_video_cell", "shorts_pivot_item", "shorts_lockup", "reel_shelf"],
+    "ad_markers": [
+      "carousel_ad", "_ad_with", "_buttoned_layout", "ads_video_with_context", "banner_text_icon",
+      "brand_video_shelf", "brand_video_singleton", "carousel_footered_layout", "carousel_headered_layout",
+      "compact_landscape_image_layout", "composite_concurrent_carousel_layout", "full_width_portrait_image_layout",
+      "full_width_square_image_carousel_layout", "full_width_square_image_layout", "hero_promo_image",
+      "image_button_group_layout", "landscape_image_carousel_layout", "landscape_image_wide_button_layout",
+      "product_details", "shopping_timely_shelf.", "square_image_layout", "text_image_button_layout",
+      "text_image_no_button_layout", "video_display_button_group_layout", "video_display_carousel_button_group_layout",
+      "video_display_carousel_buttoned_short_dr_layout", "video_display_full_buttoned_short_dr_layout",
+      "video_display_full_layout", "watch_metadata_app_promo", "product_carousel", "shopping_carousel.e",
+      "shopping_item_card_list", "shopping_description_item.e", "shopping_description_shelf.e",
+      "shopping_overlay.e", "products_in_video", "product_item", "product_sticker.e", "cta_shelf_card",
+      "paid_content_overlay", "reel_player_disclosure.e", "shorts_disclosures.e", "_interstitial",
+      "in_feed_survey", "slimline_survey", "feed_nudge", "in_short_survey", "music_paid_content_overlay.e",
+      "in_feed_ad", "display_ad", "promoted_sparkles", "ad_badge", "ad_slot", "googleadservices.com",
+      "pagead/aclk", "ad_cpn", "ad_on_block", "video_display_", "companion_ad", "tpc.googlesyndication.com", "/simgad/",
+      "masthead", "home_masthead", "video_masthead", "landscape_image_layout", "portrait_image_layout",
+      "full_width_landscape_image_layout", "googleads.g.doubleclick.net", "promoted_video",
+      "promoted_discovery", "sparkles_text_search", "sparkles_web", "compact_promoted", "ads_engagement_panel"
+    ],
+    "premium_promo_markers": ["mealbar_promo", "alert_banner_promo.e", "primetime_promo"],
+    "playables_markers": ["horizontal_gaming_shelf.e", "mini_game_card.e"],
+    "community_post_markers": [
+      "images_post_responsive_root.e", "images_post_root.e", "images_post_root_slim.e", "images_post_slim.e",
+      "options_post_responsive_root.e", "options_post_root.e", "poll_post_responsive_root.e", "poll_post_root.e",
+      "post_base_wrapper", "post_base_wrapper_slim.e", "post_shelf_slim.e", "post_shelf",
+      "shared_post_responsive_root.e", "shared_post_root.e", "text_post_responsive_root.e", "text_post_root.e",
+      "text_post_root_slim.e", "videos_post_responsive_root.e", "videos_post_root.e"
+    ],
+    "movies_news_markers": [
+      "browsy_bar", "compact_movie", "compact_tvfilm_item", "horizontal_movie_shelf",
+      "movie_and_show_upsell_card", "offer_module_root", "mixed_content_shelf.e", "tvfilm_attachment.e"
+    ],
+    "members_only_markers": ["member_recognition_shelf"],
+    "popup_ad_panel_ids": [
+      "PAproduct", "jumpahead", "googleadservices.com", "pagead/aclk",
+      "companion_ad", "ad_slot", "shopping_item_card_list", "product_carousel"
+    ],
+    "infocard_litho_markers": ["info_card_teaser_overlay.e", "infocards_section.e"],
+    "comment_section_markers": [
+      "comments-entry-point", "comment-item-section", "comments_entry_point_teaser.e",
+      "comments_entry_point_simplebox.e", "comment_zero_state"
+    ],
+    "merch_shopping_markers": [
+      "donation_shelf", "shopping_item_card_list", "product_carousel", "styled_product_carousel",
+      "shopping_carousel.e", "shopping_description_item.e", "shopping_description_shelf.e",
+      "merchandise_shelf", "ticket_shelf", "offer_module_root"
+    ],
+    "info_panel_markers": [
+      "publisher_transparency_panel", "medical_panel", "emergency_onebox", "search_friction",
+      "single_item_information_panel", "web_link_panel", "web_result_panel", "clarification_renderer"
+    ],
+    "live_chat_markers": [
+      "live_chat_ep_entrypoint.e", "live_chat_summary_banner.e", "gift_overlay.e",
+      "gift_attribution_card_classic_live.e", "emoji_control_panel", "timed_reaction",
+      "live_viewer_leaderboard_chat_entry_point.e"
+    ],
+    "comments_clutter_markers": [
+      "channel_guidelines_entry_banner", "community_guidelines", "viewer_engagement_message",
+      "sponsorships_comments_upsell", "sponsorships_comments_header.e", "sponsorships_comments_footer.e",
+      "composer_short_creation_button.e", "super_thanks_button.e", "comment_image_attachment.e",
+      "communities_entrypoint.e", "comment_filter_context.e", "timed_comments_welcome.e", "timed_comments_end.e"
+    ],
+    "description_clutter_markers": [
+      "how_this_was_made_section", "lens_section.e", "course_progress", "error_corrections_section",
+      "transcript_section", "youchat_entrypoint.e", "com.google.android.apps.bard", "hype_points_factoid"
+    ],
+    "shorts_clutter_markers": [
+      "shorts_info_panel_overview", "reel_multi_format_link", "like_fountain.e", "participation_bar.e",
+      "suggested_action.e", "lens_paused_state", "shorts_paused_state", "id.reel_remix_button", "reel_sound_metadata"
+    ],
+    "music_shelves_markers": [
+      "music_suggestion_card_carousel.e", "music_speed_dial_shelf.e", "music_downloads_shelf.e",
+      "music_action_card_shelf.e", "entry_point_button_shelf.e", "music_download_button.e"
+    ],
+    "max_item_bytes": 1500000
+  },
+  "ryd": { "framework_updates_field": 777, "video_like_entity_ext": 445, "legacy_like_entity_ext": 63 }
+}

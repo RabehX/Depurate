@@ -1,0 +1,67 @@
+name: Something is broken
+description: Ads are back, a setting does nothing, YouTube won't load, or the phone restarts.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The easiest way to get here is from the module: open Depurate, go to **Settings** and tap **Report a problem**. It saves the report you need below and fills in the first two fields.
+
+  - type: input
+    id: version
+    attributes:
+      label: Depurate version
+      placeholder: v0.0.1
+    validations:
+      required: true
+
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and Android version
+      placeholder: Google Pixel 9, Android 16
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is wrong?
+      options:
+        - Ads, Shorts or something else is not hidden
+        - A setting does nothing or does the wrong thing
+        - YouTube or YouTube Music does not load
+        - Depurate is off, or the settings do not open
+        - The phone restarts
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see instead? A screenshot helps.
+    validations:
+      required: true
+
+  - type: textarea
+    id: report
+    attributes:
+      label: Report
+      description: |
+        Drag the file `depurate-report-....txt` from your Download folder into this box.
+        If Depurate crashes or the phone restarts, install the debug version first, make the problem happen again, and save a new report.
+        If the settings do not open, run `su -c sh /data/adb/modules/depurate/report.sh` in a terminal app.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send it
+      options:
+        - label: I have the latest version, and I tapped "Update filter rules" in the settings.
+          required: true
+        - label: I looked through the report. I know that everyone can read it here.
+          required: true

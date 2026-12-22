@@ -1,0 +1,27 @@
+# Packaged release artifacts
+dist/
+*.zip
+SHA256SUMS.txt
+
+# Rust core build output
+core/target/
+
+# WebUI dependencies and build output
+webui/node_modules/
+webui/dist/
+webui/.vite/
+
+# Local runtime caches, logs, and editor junk
+# Runtime filter caches (the aislist.rs / soundproof.rs sources must stay tracked)
+*.cache
+daily_usage.json
+*.log
+*.swp
+*.swo
+*.bak
+.DS_Store
+Thumbs.db
+.env
+.env.*
+.idea/
+.vscode/

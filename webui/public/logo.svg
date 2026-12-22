@@ -1,0 +1,13 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <style>
+    .bg { fill: #d6ecec; }
+    .mark { fill: #0f6266; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #152c2e; }
+      .mark { fill: #7cd5d8; }
+    }
+  </style>
+  <rect class="bg" width="48" height="48" rx="13" />
+  <path class="mark" d="M13 17.9V12.5A3 3 0 0 1 17.5 9.9L31.41 17.9ZM13 20.6H36.1L37.5 21.4A3 3 0 0 1 37.5 26.6L36.1 27.4H13ZM13 30.1V35.5A3 3 0 0 0 17.5 38.1L31.41 30.1Z" />
+</svg>

@@ -1,0 +1,31 @@
+[target.aarch64-linux-android]
+rustflags = [
+  "-C", "force-unwind-tables=no",
+  "-C", "link-arg=-Wl,--gc-sections",
+  "-C", "link-arg=-Wl,--icf=all",
+  "-C", "link-arg=-Wl,--as-needed",
+  "-C", "link-arg=-Wl,--strip-all",
+]
+
+[target.armv7-linux-androideabi]
+rustflags = [
+  "-C", "force-unwind-tables=no",
+  "-C", "link-arg=-Wl,--gc-sections",
+  "-C", "link-arg=-Wl,--icf=all",
+  "-C", "link-arg=-Wl,--as-needed",
+  "-C", "link-arg=-Wl,--strip-all",
+]
+
+[target.x86_64-linux-android]
+rustflags = [
+  "-C", "force-unwind-tables=no",
+  "-C", "link-arg=-Wl,--gc-sections",
+  "-C", "link-arg=-Wl,--icf=all",
+  "-C", "link-arg=-Wl,--as-needed",
+  "-C", "link-arg=-Wl,--strip-all",
+]
+
+[env]
+CFLAGS_aarch64_linux_android = { value = "-Os -fno-unwind-tables -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections", force = false }
+CFLAGS_armv7_linux_androideabi = { value = "-Os -fno-unwind-tables -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections", force = false }
+CFLAGS_x86_64_linux_android = { value = "-Os -fno-unwind-tables -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections", force = false }
