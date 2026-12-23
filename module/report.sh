@@ -69,12 +69,14 @@ apps_info() {
     _stores="$(sees_certificate /proc/1/root)"
     printf 'certificate : %s\n' "${CA_HASH:-missing}"
     printf 'seen by the system in : %s\n' "${_stores:-nowhere, as it should be}"
+    printf 'certificate logs : %s\n' "$(ls /data/misc/keychain/ct 2>/dev/null | tr '\n' ' ')"
     for _pkg in com.google.android.youtube com.google.android.apps.youtube.music; do
         printf '\n%s\n' "$_pkg"
         show sh -c "dumpsys package $_pkg | grep -E 'versionName=|versionCode=|appId=|userId=|installerPackageName=' | head -n 6"
         for _pid in $(pidof "$_pkg"); do
             _stores="$(sees_certificate "/proc/$_pid/root")"
             printf '  process %s sees the certificate in : %s\n' "$_pid" "${_stores:-nowhere}"
+            printf '  process %s sees certificate logs : %s\n' "$_pid" "$(ls "/proc/$_pid/root/data/misc/keychain/ct" 2>/dev/null | tr '\n' ' ')"
         done
     done
 }

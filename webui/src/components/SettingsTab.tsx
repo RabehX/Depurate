@@ -187,7 +187,7 @@ export function SettingsTab({
             <div>
               <div class="about-title">{t("app.name")}</div>
               <div class="about-sub">
-                v{status.version || "0.0.1"} · {t("settings.about_lic")} · RabehX
+                v{status.version || "0.0.2"} · {t("settings.about_lic")} · RabehX
               </div>
             </div>
           </div>

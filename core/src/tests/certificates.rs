@@ -162,3 +162,18 @@ fn certificates_are_only_mounted_inside_an_app() {
     assert_eq!(mount_of("/apex/com.android.conscrypt2"), ("/".into(), true));
     assert_eq!(mount_of("/data/adb"), ("/data".into(), false));
 }
+
+/// With a recent list of public certificate logs on the phone, YouTube refuses every certificate that is not in one.
+#[test]
+fn the_list_of_certificate_logs_is_noticed_until_it_is_hidden() {
+    let root = temp_test_dir("log_list");
+    assert!(!shows_log_list(&root), "phones without the list need nothing");
+
+    let folder = root.join(LOG_LISTS_DIR.trim_start_matches('/'));
+    fs::create_dir_all(&folder).unwrap();
+    assert!(!shows_log_list(&root), "an empty folder is what the app sees afterwards");
+
+    // Android changes the format now and then, and each format has a folder of its own.
+    fs::create_dir_all(folder.join("v3/current")).unwrap();
+    assert!(shows_log_list(&root));
+}

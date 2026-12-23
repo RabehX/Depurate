@@ -39,6 +39,7 @@ To read a connection, Depurate has to present a certificate that the YouTube app
 
 - It covers `youtubei.googleapis.com`, `*.googlevideo.com`, `youtube.com`, `www.youtube.com`, `s.youtube.com` and `music.youtube.com`. It can't be used to create further authorities.
 - It is never added to the system's certificates. It is mounted inside the running YouTube apps only, so your browser, your bank and every other app don't know it and wouldn't accept it.
+- Android 16 and newer can check that a certificate is in a public log, and YouTube asks for that check. A certificate made on your phone is in no log. Depurate therefore hides Android's list of logs from the YouTube apps, and Android skips the check for them, as it does on phones without the list. Their other connections skip it too, but still need a certificate that Android trusts. Every other app keeps the check.
 - The keys are in `/data/adb/depurate/ca`, readable by root only, and never leave the phone. Uninstalling deletes them.
 
 ## The proxy and its controls
@@ -55,7 +56,7 @@ To read a connection, Depurate has to present a certificate that the YouTube app
 GitHub builds every release from the tagged source, in [`release.yml`](.github/workflows/release.yml), and signs a statement about where the file came from. You can check it with the [GitHub CLI](https://cli.github.com):
 
 ```sh
-gh attestation verify depurate-v0.0.1-release.zip --repo RabehX/Depurate
+gh attestation verify depurate-v0.0.2-release.zip --repo RabehX/Depurate
 ```
 
 `SHA256SUMS.txt` next to the ZIP has its checksum.

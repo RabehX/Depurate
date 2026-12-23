@@ -20,6 +20,10 @@ use crate::config::{ca_dir, ca_stage_dir, data_dir};
 
 pub const CACERTS_LABEL: &CStr = c"u:object_r:system_security_cacerts_file:s0";
 
+/// Where Android 16 and newer keep the list of public certificate logs. YouTube asks Android to refuse
+/// certificates that no log knows, and ours is in none. Without a list Android skips that check.
+pub const LOG_LISTS_DIR: &str = "/data/misc/keychain/ct";
+
 pub fn target_cacerts_dir(api_level: u32) -> &'static str {
     if api_level >= 34 || (api_level == 0 && Path::new(APEX_CACERTS_DIR).is_dir()) {
         APEX_CACERTS_DIR
@@ -64,10 +68,20 @@ pub fn is_pid_ca_attached(pid: u32, api_level: u32, hash: &str) -> bool {
     !hash.is_empty() && Path::new(&format!("/proc/{pid}/root{}/{hash}.0", target_cacerts_dir(api_level))).is_file()
 }
 
+/// Whether an app whose files are at `root` finds a list of certificate logs.
+pub fn shows_log_list(root: &Path) -> bool {
+    let folder = root.join(LOG_LISTS_DIR.trim_start_matches('/'));
+    fs::read_dir(folder).is_ok_and(|mut files| files.next().is_some())
+}
+
+fn trusts_proxy(pid: u32, api_level: u32, hash: &str) -> bool {
+    is_pid_ca_attached(pid, api_level, hash) && !shows_log_list(Path::new(&format!("/proc/{pid}/root")))
+}
+
 /// Lets the running target apps trust the proxy. Entering an app's namespace needs a process of its own.
 pub fn attach_ca_to_running_apps(uids: &[u32], api_level: u32, hash: &str) {
     let Ok(program) = std::env::current_exe() else { return };
-    for pid in running_pids(uids).into_iter().filter(|&pid| !is_pid_ca_attached(pid, api_level, hash)) {
+    for pid in running_pids(uids).into_iter().filter(|&pid| !trusts_proxy(pid, api_level, hash)) {
         match Command::new(&program).args(["attach-ca", &pid.to_string()]).output() {
             Ok(output) if output.status.success() => {
                 debug!("attached the certificate to process {pid}");
@@ -82,7 +96,7 @@ pub fn attach_ca_to_running_apps(uids: &[u32], api_level: u32, hash: &str) {
 }
 
 /// Moves this process into the app's namespace, so it must have a single thread and end soon after.
-/// Returns false when the app already trusts the certificate.
+/// Returns false when the app already has the certificate.
 pub fn attach_ca_to_pid(pid: u32) -> Result<bool, String> {
     if pid <= 1 {
         return Err("refusing to attach CA to init/invalid PID".into());
@@ -108,13 +122,20 @@ pub fn attach_ca_to_pid(pid: u32) -> Result<bool, String> {
     if unsafe { libc::setns(app.as_raw_fd(), libc::CLONE_NEWNS) } != 0 {
         return Err(format!("setns(CLONE_NEWNS) pid {pid}: {}", io::Error::last_os_error()));
     }
+    let mount_folder = |folder| {
+        keep_mounts_inside(folder).map_err(|e| format!("refusing mount in pid {pid}: {e}"))?;
+        mount(Some(c"tmpfs"), folder, 0, Some(c"mode=0755,size=8m"))
+            .map_err(|e| format!("mount tmpfs on {folder} in pid {pid}: {e}"))
+    };
+    // Before the certificate, because the app remembers the list once it has read it.
+    if shows_log_list(Path::new("/")) {
+        mount_folder(LOG_LISTS_DIR)?;
+    }
     if Path::new(target).join(format!("{hash}.0")).is_file() {
         return Ok(false);
     }
 
-    keep_mounts_inside(target).map_err(|e| format!("refusing mount in pid {pid}: {e}"))?;
-    mount(Some(c"tmpfs"), target, 0, Some(c"mode=0755,size=8m"))
-        .map_err(|e| format!("mount tmpfs on {target} in pid {pid}: {e}"))?;
+    mount_folder(target)?;
     fill(Path::new(target), &certs).map_err(|e| {
         // With only some of the certificates the app could not connect to anything.
         unmount(target);

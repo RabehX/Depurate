@@ -273,7 +273,7 @@ function mockStatus(): StatusResponse {
   }
 
   return {
-    version: "0.0.1",
+    version: "0.0.2",
     running: true,
     paused: store.paused,
     state: store.paused ? "paused" : "active",
@@ -619,7 +619,7 @@ export const bridge = {
   /** Opens a new issue on GitHub in the browser, with the version and the phone filled in. */
   async openIssue(): Promise<void> {
     if (isMockMode()) {
-      window.open(issueUrl("v0.0.1", "Preview, Android 16"), "_blank");
+      window.open(issueUrl("v0.0.2", "Preview, Android 16"), "_blank");
       return;
     }
     const names = ["ro.product.manufacturer", "ro.product.model", "ro.build.version.release"];

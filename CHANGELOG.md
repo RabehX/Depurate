@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.0.2
+
+YouTube didn't load at all on some phones with Android 16. This version fixes that.
+
+YouTube asks Android 16 to refuse certificates that are not in a public log. Phones with a recent list of those logs refused the one Depurate makes on your phone, so the app could not connect. Depurate now hides that list from the YouTube apps. Other apps still see it. [SECURITY.md](https://github.com/RabehX/Depurate/blob/main/SECURITY.md#the-certificate) explains what this changes.
+
+Reports now also say whether your phone has such a list.
+
+Install the ZIP over the old version and reboot, or use Soft restart if your root is temporary. Your settings stay.
+
+Thanks to @w3struk for the report.
+
+> Use `depurate-v0.0.2-release.zip` for daily use. Use `depurate-v0.0.2-debug.zip` only to collect logs for a bug report.
+
 ## v0.0.1
 
 This is the first release of Depurate.

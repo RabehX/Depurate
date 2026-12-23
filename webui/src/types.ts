@@ -290,7 +290,7 @@ export const SEEKBAR_SWATCHES = [
 export const DEFAULT_CONFIG = defaults as DepurateConfig;
 
 export const OFFLINE_STATUS: StatusResponse = {
-  version: "0.0.1",
+  version: "0.0.2",
   running: false,
   paused: false,
   state: "offline",
